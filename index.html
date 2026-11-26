@@ -1,364 +1,114 @@
-
-<section class="sermon-outline" id="acts28-outline">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hope Has a Home Here | Versailles UMC</title>
   <style>
-    #acts28-outline {
-      --navy: #142b49;
-      --gold: #bd8b35;
-      --line: #dce2e8;
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #253344;
-      max-width: 850px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-    #acts28-outline * { box-sizing: border-box; }
-    #acts28-outline .intro {
-      background: var(--navy);
-      color: white;
-      padding: 30px;
-      border-radius: 14px;
-      margin-bottom: 24px;
-    }
-    #acts28-outline .eyebrow {
-      color: #e8c68b;
-      font-size: .8rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    #acts28-outline h2 {
-      font-size: clamp(1.9rem, 5vw, 2.8rem);
-      line-height: 1.15;
-      margin: 12px 0;
-    }
-    #acts28-outline .intro p { margin-bottom: 0; }
-    #acts28-outline details {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      margin: 15px 0;
-      overflow: hidden;
-      background: #fff;
-    }
-    #acts28-outline summary {
-      cursor: pointer;
-      padding: 20px;
-      font-size: 1.08rem;
-      font-weight: 750;
-      color: var(--navy);
-      list-style-position: inside;
-    }
-    #acts28-outline summary:hover {
-      background: #f4f6f9;
-    }
-    #acts28-outline .content {
-      padding: 0 22px 24px;
-    }
-    #acts28-outline .reference {
-      color: #87611f;
-      font-weight: 700;
-      font-size: .9rem;
-    }
-    #acts28-outline .reflection {
-      border-left: 4px solid var(--gold);
-      padding: 12px 16px;
-      background: #f8f5ed;
-      margin: 20px 0;
-      border-radius: 0 8px 8px 0;
-    }
-    #acts28-outline label {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin: 12px 0;
-      cursor: pointer;
-    }
-    #acts28-outline input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin-top: 5px;
-      accent-color: var(--navy);
-      flex-shrink: 0;
-    }
-    #acts28-outline textarea {
-      display: block;
-      width: 100%;
-      min-height: 95px;
-      padding: 13px;
-      border: 1px solid #bbc6d2;
-      border-radius: 8px;
-      font: inherit;
-      resize: vertical;
-      margin-top: 12px;
-    }
-    #acts28-outline .finale {
-      background: #edf2f8;
-      border-radius: 14px;
-      padding: 26px;
-      margin-top: 24px;
-      text-align: center;
-    }
-    #acts28-outline .reveal {
-      background: var(--navy);
-      color: white;
-      padding: 22px 12px;
-      border-radius: 10px;
-      margin: 18px 0;
-    }
-    #acts28-outline .reveal strong {
-      display: block;
-      font-size: clamp(1.5rem, 5vw, 2.4rem);
-      line-height: 1.2;
-    }
-    #acts28-outline .reveal p {
-      margin: 10px 0 0;
-    }
-    #acts28-outline button {
-      border: 0;
-      background: var(--navy);
-      color: white;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #acts28-outline button:hover { background: #28496e; }
-    #acts28-outline .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    #acts28-outline .actions button {
-      background: #e8edf3;
-      color: var(--navy);
-    }
-    #acts28-outline .small {
-      font-size: .85rem;
-      color: #5d6978;
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f3f8; color: #282332; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 850px; margin: auto; padding: clamp(16px, 4vw, 32px); }
+    header, section { border-radius: 14px; padding: clamp(18px, 5vw, 30px); }
+    header { background: #362443; color: #fff; }
+    header a { color: #ffe2a8; }
+    h1 { font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; margin: .3em 0; }
+    h2 { color: #362443; line-height: 1.25; margin-top: 0; }
+    header p:last-child, section p:last-child { margin-bottom: 0; }
+    section { background: #fff; border: 1px solid #dfd7e6; margin-top: 18px; }
+    label { display: block; font-weight: 650; margin-top: 16px; }
+    textarea { display: block; width: 100%; min-height: 110px; margin-top: 6px; padding: 12px; border: 1px solid #82798a; border-radius: 8px; font: inherit; resize: vertical; }
+    footer { margin-top: 20px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    button, .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #362443; border-radius: 8px; background: #362443; color: #fff; font: inherit; cursor: pointer; text-decoration: none; }
+    .print-note { display: none; }
+    @media print {
+      body, header, section { background: #fff; color: #000; }
+      header a, h2 { color: #000; }
+      main { padding: 0; }
+      textarea, footer { display: none; }
+      .print-note { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+      h2, label { break-after: avoid; }
     }
   </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>Versailles United Methodist Church · Hanging of the Greens Homily</p>
+      <h1>Hope Has a Home Here</h1>
+      <p><time datetime="2026-11-29">November 29, 2026</time> · First Sunday of Advent</p>
+      <p><a href="https://www.biblegateway.com/passage/?search=Isaiah%2064%3A1-9&amp;version=CEB">Isaiah 64:1–9</a> · <a href="https://www.biblegateway.com/passage/?search=Mark%2013%3A24-37&amp;version=CEB">Mark 13:24–37</a></p>
+    </header>
 
-  <header class="intro">
-    <div class="eyebrow">
-      Acts: The Church That Changed the World
-    </div>
-    <h2>To Be Continued...</h2>
-    <p><strong>November 22, 2026</strong></p>
-    <p>Acts 28:23–31 | Common English Bible</p>
-    <p>
-      The final chapter of Acts is not the end of
-      God's mission. The story continues through
-      ordinary people who answer God's call.
-    </p>
-  </header>
+    <section aria-labelledby="longing">
+      <h2 id="longing">A world longing for God</h2>
+      <p>Isaiah gives voice to a people asking God to come near. Advent gives us room to bring that same longing to God in prayer.</p>
+      <p><strong>Reflect.</strong> Where in your life or in the world do you most long for God to come near? What would you ask of God there?</p>
+      <label for="longing-notes">My notes and reflections</label>
+      <textarea id="longing-notes"></textarea>
+      <p class="print-note" aria-hidden="true"></p>
+    </section>
 
-  <details open>
-    <summary>
-      Point 1 — God's Mission Doesn't Stop
-      When Our Plans Do
-    </summary>
-    <div class="content">
-      <p class="reference">
-        Scripture: Acts 28:23–28
-      </p>
-      <p>
-        Paul arrived in Rome under circumstances
-        he had not planned. Yet he continued
-        sharing the message of Jesus and the
-        kingdom of God.
-      </p>
-      <p>
-        Some people believed, while others
-        refused to listen. Even disagreement
-        and opposition could not bring God's
-        mission to an end.
-      </p>
+    <section aria-labelledby="room">
+      <h2 id="room">There is room for you here</h2>
+      <p>In Mark, Jesus calls his followers to stay awake as they wait. This Advent, we can practice that watchfulness together by paying attention to the people around us and making room for them.</p>
+      <p><strong>Reflect.</strong> When has someone helped you feel welcome? Who could you make room for this week, and what would that look like?</p>
+      <label for="room-notes">My notes and reflections</label>
+      <textarea id="room-notes"></textarea>
+      <p class="print-note" aria-hidden="true"></p>
+    </section>
 
-      <div class="reflection">
-        <strong>Reflect:</strong>
-        When have unexpected circumstances
-        changed your plans? Could God still
-        be working through that situation?
-      </div>
-
-      <label>
-        <input type="checkbox">
-        <span>
-          I can trust God even when my
-          plans change.
-        </span>
-      </label>
-      <label>
-        <input type="checkbox">
-        <span>
-          I will look for opportunities to
-          serve where God has placed me.
-        </span>
-      </label>
-
-      <label for="acts28-notes1">
-        <strong>My notes and reflections:</strong>
-      </label>
-      <textarea id="acts28-notes1"
-        placeholder="What is God teaching me through unexpected changes?"></textarea>
-    </div>
-  </details>
-
-  <details>
-    <summary>
-      Point 2 — The Story Continues
-      When We Say Yes
-    </summary>
-    <div class="content">
-      <p class="reference">
-        Scripture: Acts 28:30–31
-      </p>
-      <p>
-        Acts closes with Paul welcoming people,
-        preaching God's kingdom, and teaching
-        about Jesus Christ with confidence.
-      </p>
-      <p>
-        The final word of the book emphasizes
-        that the message continued unhindered.
-        The account ends, but the Church's
-        mission does not.
-      </p>
-
-      <div class="reflection">
-        <strong>Reflect:</strong>
-        What might happen if we stopped
-        waiting for the perfect opportunity
-        and simply said yes to God's call?
-      </div>
-
-      <label>
-        <input type="checkbox">
-        <span>
-          I have a role in continuing
-          the mission of the Church.
-        </span>
-      </label>
-      <label>
-        <input type="checkbox">
-        <span>
-          I will take one practical step
-          to share Christ's love this week.
-        </span>
-      </label>
-
-      <label for="acts28-notes2">
-        <strong>My notes and reflections:</strong>
-      </label>
-      <textarea id="acts28-notes2"
-        placeholder="Where is God asking me to say yes?"></textarea>
-    </div>
-  </details>
-
-  <section class="finale">
-    <div class="eyebrow" style="color:#87611f">
-      The Final Challenge
-    </div>
-    <h3>Look Around the Room</h3>
-    <p>
-      The story of the Church is not merely
-      something we read about. It is a mission
-      we are invited to continue.
-    </p>
-
-    <div class="reveal">
-      <p>THE CHURCH IS BORN · ACTS 28</p>
-      <strong>TO BE CONTINUED...</strong>
-    </div>
-
-    <button type="button" id="acts29-reveal"
-      aria-expanded="false"
-      aria-controls="acts29-message">
-      Reveal Our Mission
-    </button>
-
-    <div id="acts29-message" hidden
-      aria-live="polite">
-      <div class="reveal">
-        <strong>WE'RE ACTS 29 CHURCH</strong>
-        <p>The mission continues through us.</p>
-      </div>
-    </div>
-
-    <p class="small">
-      "Acts 29" symbolizes the ongoing mission
-      of the Church; the biblical book of Acts
-      contains 28 chapters.
-    </p>
-
-    <label for="acts28-commitment"
-      style="text-align:left">
-      <strong>
-        My next step in continuing the story:
-      </strong>
-    </label>
-    <textarea id="acts28-commitment"
-      placeholder="This week, I will..."></textarea>
-  </section>
-
-  <div class="actions">
-    <button type="button" id="acts28-expand">
-      Expand All
-    </button>
-    <button type="button" id="acts28-collapse">
-      Collapse All
-    </button>
-    <button type="button" id="acts28-print">
-      Print / Save PDF
-    </button>
-  </div>
-
+    <footer>
+      <p id="notes-status" role="status">Notes are saved in this browser when local storage is available.</p>
+      <nav aria-label="Sermon notes actions">
+        <button type="button" id="email-notes">Email My Notes</button>
+        <button type="button" id="print-notes">Print / Save PDF</button>
+        <a class="button" href="https://versaillesumc.churchcenter.com/">Return to Church Center</a>
+      </nav>
+    </footer>
+  </main>
   <script>
-    (() => {
-      const root = document.getElementById(
-        "acts28-outline"
-      );
-      if (!root || root.dataset.ready) return;
-      root.dataset.ready = "true";
+    const notes = [...document.querySelectorAll("textarea")];
+    const storagePrefix = "vumc-2026-11-29-hope-has-a-home-here:";
 
-      const details = root.querySelectorAll(
-        "details"
-      );
+    function showStorageUnavailable() {
+      document.getElementById("notes-status").textContent =
+        "This browser could not save your notes locally. You can still email or print them.";
+    }
 
-      root.querySelector("#acts28-expand")
-        .addEventListener("click", () => {
-          details.forEach(d => d.open = true);
-        });
-
-      root.querySelector("#acts28-collapse")
-        .addEventListener("click", () => {
-          details.forEach(d => d.open = false);
-        });
-
-      root.querySelector("#acts28-print")
-        .addEventListener("click", () => {
-          details.forEach(d => d.open = true);
-          window.print();
-        });
-
-      const revealButton = root.querySelector(
-        "#acts29-reveal"
-      );
-      const message = root.querySelector(
-        "#acts29-message"
-      );
-
-      revealButton.addEventListener("click", () => {
-        const opening = message.hidden;
-        message.hidden = !opening;
-        revealButton.setAttribute(
-          "aria-expanded", String(opening)
-        );
-        revealButton.textContent = opening
-          ? "Hide Our Mission"
-          : "Reveal Our Mission";
+    for (const field of notes) {
+      const key = storagePrefix + field.id;
+      try {
+        field.value = localStorage.getItem(key) || "";
+      } catch {
+        showStorageUnavailable();
+      }
+      field.addEventListener("input", () => {
+        try {
+          localStorage.setItem(key, field.value);
+        } catch {
+          showStorageUnavailable();
+        }
       });
-    })();
+    }
+
+    window.addEventListener("beforeprint", () => {
+      for (const field of notes) {
+        field.nextElementSibling.textContent = field.value;
+      }
+    });
+
+    document.getElementById("print-notes").addEventListener("click", () => window.print());
+    document.getElementById("email-notes").addEventListener("click", () => {
+      const body = ["November 29, 2026", "Isaiah 64:1–9 · Mark 13:24–37"];
+      for (const field of notes) {
+        if (field.value.trim()) {
+          body.push(field.closest("section").querySelector("h2").textContent + "\r\n" + field.value);
+        }
+      }
+      window.location.href = "mailto:?subject=" + encodeURIComponent("Hope Has a Home Here | Sermon Notes") +
+        "&body=" + encodeURIComponent(body.join("\r\n\r\n"));
+    });
   </script>
-</section>
+</body>
+</html>

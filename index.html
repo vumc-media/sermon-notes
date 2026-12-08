@@ -4,74 +4,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#432454">
 <title>Restoration Song — When Joy Comes Again</title>
+
 <style>
 :root {
   color-scheme: light dark;
-  --purple: #633d80;
-  --pink: #d88ca8;
-  --background: #f8f5fa;
+  --background: #f7f4fa;
   --card: #ffffff;
   --text: #292331;
+  --accent: #70428b;
+  --rose: #d88ca8;
   --border: #ded4e5;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
   background: var(--background);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
 }
+
 header {
   background: linear-gradient(135deg, #321747, #71418a);
   color: white;
-  padding: 32px 20px;
   text-align: center;
-  border-bottom: 5px solid var(--pink);
+  padding: 32px 20px;
+  border-bottom: 5px solid var(--rose);
 }
+
 header h1 {
-  font-size: 1.9rem;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
   line-height: 1.25;
   margin: 16px 0;
 }
-header p { margin: 6px 0; }
+
+header p { margin: 5px 0; }
+
 .advent {
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: .8rem;
-  color: #f4c5d7;
+  color: #f5c9dc;
 }
+
 .candles {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin: 20px 0 8px;
+  gap: 14px;
+  margin: 30px 0 10px;
 }
+
 .candle {
   position: relative;
-  width: 17px;
-  height: 38px;
-  background: #9d70c5;
+  width: 18px;
+  height: 42px;
+  background: #a078c5;
   border-radius: 4px;
 }
-.candle.pink { background: #e9a0bb; }
+
+.candle.rose { background: #e9a0bb; }
+
 .candle.lit::before {
   content: "";
   position: absolute;
-  top: -16px;
+  top: -17px;
   left: 4px;
-  width: 9px;
-  height: 14px;
+  width: 10px;
+  height: 15px;
   background: #ffe6a1;
   border-radius: 70% 70% 50% 50%;
-  box-shadow: 0 0 12px #ffc45e;
+  box-shadow: 0 0 14px #ffc45e;
 }
+
 main {
-  max-width: 760px;
+  max-width: 780px;
   margin: auto;
   padding: 18px;
 }
+
 section {
   background: var(--card);
   border: 1px solid var(--border);
@@ -79,36 +93,58 @@ section {
   padding: 22px;
   margin-bottom: 18px;
 }
+
 h2 {
   font-size: 1.25rem;
   line-height: 1.45;
-  margin: 8px 0 14px;
+  margin: 0 0 15px;
 }
-.point-label {
-  color: var(--purple);
-  font-weight: bold;
-  font-size: .8rem;
+
+h3 {
+  color: var(--accent);
+  font-size: .9rem;
   letter-spacing: 1px;
   text-transform: uppercase;
+  margin-top: 24px;
 }
+
+.section-label {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: .8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+ul { padding-left: 22px; }
+
+li { margin-bottom: 10px; }
+
 details {
-  border-left: 3px solid var(--pink);
+  border-left: 3px solid var(--rose);
   padding: 10px 14px;
-  margin: 15px 0;
+  margin: 16px 0;
+  background: var(--background);
+  border-radius: 0 6px 6px 0;
 }
+
 summary {
   cursor: pointer;
   font-weight: 600;
 }
-a { color: var(--purple); }
-label {
+
+a { color: var(--accent); }
+
+label.note-label {
   display: block;
   font-weight: 600;
   margin: 18px 0 8px;
 }
+
 textarea {
   width: 100%;
-  min-height: 145px;
+  min-height: 125px;
   padding: 14px;
   font: inherit;
   color: var(--text);
@@ -117,218 +153,589 @@ textarea {
   border-radius: 8px;
   resize: vertical;
 }
+
+.reflection {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+
+.challenge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.challenge-item:last-of-type {
+  border-bottom: none;
+}
+
+input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.challenge-item:has(input:checked) span {
+  text-decoration: line-through;
+  opacity: .65;
+}
+
+.prayer {
+  border-left: 4px solid var(--rose);
+  padding-left: 16px;
+  font-style: italic;
+}
+
 button {
   width: 100%;
   padding: 14px;
   margin-bottom: 10px;
   border: 0;
   border-radius: 8px;
-  background: var(--purple);
+  background: var(--accent);
   color: white;
   font: inherit;
   font-weight: bold;
   cursor: pointer;
 }
+
 button.secondary {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border);
 }
+
 .status {
   font-size: .85rem;
   text-align: center;
   opacity: .75;
 }
+
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 20px 20px 35px;
   font-size: .85rem;
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #19151f;
     --card: #25202c;
     --text: #f5eff9;
     --border: #493c55;
-    --purple: #b994d8;
+    --accent: #c4a0df;
   }
-  button:not(.secondary) { color: #21152e; }
+
+  button:not(.secondary) {
+    color: #21152e;
+  }
 }
+
 @media print {
   button, .status { display: none; }
+
   section { break-inside: avoid; }
-  body { background: white; color: black; }
+
+  body {
+    background: white;
+    color: black;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="advent">Third Sunday of Advent</div>
+  <div class="advent">Third Sunday of Advent — Joy</div>
+
   <h1>Restoration Song<br>When Joy Comes Again</h1>
+
   <p>Psalm 126</p>
   <p>December 13, 2026</p>
-  <div class="candles" aria-label="Hope, Peace and Joy candles lit">
+
+  <div class="candles"
+       role="img"
+       aria-label="Hope, Peace and Joy candles lit">
     <span class="candle lit"></span>
     <span class="candle lit"></span>
-    <span class="candle pink lit"></span>
+    <span class="candle rose lit"></span>
     <span class="candle"></span>
   </div>
 </header>
 
 <main>
 
-<section>
-  <div class="point-label">Today's Scripture</div>
-  <h2>Psalm 126</h2>
-  <a href="https://www.biblegateway.com/passage/?search=Psalm%20126&version=CEB"
-     target="_blank" rel="noopener noreferrer">
-    Read Psalm 126 — Common English Bible
-  </a>
+<!-- INTRODUCTION -->
+
+<section id="introduction">
+
+  <h2>INTRODUCTION</h2>
+
+  <p>
+    During Advent, we are reminded that true joy comes
+    from God. Psalm 126 invites us to remember His
+    faithfulness, trust in His restoration, and continue
+    sowing seeds of faith even in seasons of sorrow.
+  </p>
+
+  <details>
+    <summary>Today's Scripture — Psalm 126</summary>
+
+    <p>
+      <a href="https://www.biblegateway.com/passage/?search=Psalm%20126&version=CEB"
+         target="_blank"
+         rel="noopener noreferrer">
+        Read Psalm 126 — Common English Bible
+      </a>
+    </p>
+  </details>
+
+  <label class="note-label" for="introNotes">
+    My Notes
+  </label>
+
+  <textarea id="introNotes"
+    placeholder="Add your personal notes..."></textarea>
+
 </section>
 
-<section>
-  <div class="point-label">Point 1</div>
-  <h2>Remember what God has done without forgetting what God can do.</h2>
+<!-- SERMON POINT 1 -->
+
+<section id="sermonPoint1">
+
+  <div class="section-label">Point 1</div>
+
+  <h2>
+    1. Remember what God has done without forgetting
+    what God can do.
+  </h2>
 
   <details>
     <summary>Psalm 126:1–4</summary>
-    <p>The psalmist remembers God's restoration and celebrates what the Lord has done, while continuing to pray for restoration.</p>
-    <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A1-4&version=CEB"
-       target="_blank" rel="noopener noreferrer">
-      Read Scripture
-    </a>
+
+    <p>
+      <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A1-4&version=CEB"
+         target="_blank"
+         rel="noopener noreferrer">
+        Read Psalm 126:1–4
+      </a>
+    </p>
   </details>
 
-  <label for="point1">My Notes</label>
-  <textarea id="point1"
-    placeholder="What is God speaking to me through this point?"></textarea>
+  <ul>
+    <li>Remember the ways God has restored you.</li>
+    <li>Celebrate His goodness and faithfulness.</li>
+    <li>Trust God for what He can still do.</li>
+  </ul>
+
+  <label class="note-label" for="point1Notes">
+    My Sermon Notes
+  </label>
+
+  <textarea id="point1Notes"
+    placeholder="What is God speaking to me?"></textarea>
+
+  <div class="reflection">
+
+    <h3>REFLECTION</h3>
+
+    <ul>
+      <li>
+        Where have I experienced God's restoration
+        in my life?
+      </li>
+      <li>
+        What am I trusting God to restore today?
+      </li>
+    </ul>
+
+    <label class="note-label" for="reflection1">
+      My Reflection
+    </label>
+
+    <textarea id="reflection1"
+      placeholder="Write your personal reflection..."></textarea>
+
+  </div>
+
 </section>
 
-<section>
-  <div class="point-label">Point 2</div>
-  <h2>Don't wait for joy to start sowing.</h2>
+<!-- SERMON POINT 2 -->
+
+<section id="sermonPoint2">
+
+  <div class="section-label">Point 2</div>
+
+  <h2>2. Don't wait for joy to start sowing.</h2>
 
   <details>
     <summary>Psalm 126:5–6</summary>
-    <p>The psalmist describes those who sow with tears returning with songs of joy, carrying the harvest.</p>
-    <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A5-6&version=CEB"
-       target="_blank" rel="noopener noreferrer">
-      Read Scripture
-    </a>
+
+    <p>
+      <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A5-6&version=CEB"
+         target="_blank"
+         rel="noopener noreferrer">
+        Read Psalm 126:5–6
+      </a>
+    </p>
   </details>
 
-  <label for="point2">My Notes</label>
-  <textarea id="point2"
-    placeholder="Where is God calling me to sow faithfully?"></textarea>
+  <ul>
+    <li>Remain faithful even in seasons of sorrow.</li>
+    <li>
+      Sow seeds of faith even when you cannot
+      see the harvest.
+    </li>
+    <li>Trust God to bring joy in His timing.</li>
+  </ul>
+
+  <label class="note-label" for="point2Notes">
+    My Sermon Notes
+  </label>
+
+  <textarea id="point2Notes"
+    placeholder="What is God speaking to me?"></textarea>
+
+  <div class="reflection">
+
+    <h3>REFLECTION</h3>
+
+    <ul>
+      <li>
+        What seeds of faith can I begin sowing today,
+        even in difficult circumstances?
+      </li>
+    </ul>
+
+    <label class="note-label" for="reflection2">
+      My Reflection
+    </label>
+
+    <textarea id="reflection2"
+      placeholder="Write your personal reflection..."></textarea>
+
+  </div>
+
 </section>
+
+<!-- WEEKLY CHALLENGE -->
+
+<section id="weeklyChallenge">
+
+  <h2>THIS WEEK'S CHALLENGE</h2>
+
+  <label class="challenge-item">
+    <input type="checkbox" id="challenge1">
+    <span>Remember what God has done.</span>
+  </label>
+
+  <label class="challenge-item">
+    <input type="checkbox" id="challenge2">
+    <span>Trust God for what He can do.</span>
+  </label>
+
+  <label class="challenge-item">
+    <input type="checkbox" id="challenge3">
+    <span>Sow seeds of faith, hope, and love.</span>
+  </label>
+
+  <label class="challenge-item">
+    <input type="checkbox" id="challenge4">
+    <span>Anticipate the joy of God's restoration.</span>
+  </label>
+
+  <label class="note-label" for="commitment">
+    My Personal Commitment
+  </label>
+
+  <textarea id="commitment"
+    placeholder="How will I live out this message this week?"></textarea>
+
+</section>
+
+<!-- CLOSING PRAYER -->
+
+<section id="closingPrayer">
+
+  <h2>CLOSING PRAYER</h2>
+
+  <p class="prayer">
+    Lord, help us remember Your faithfulness and trust
+    in Your power to restore. Give us the courage to
+    sow seeds of faith even through our tears.
+    May we live with joyful anticipation, trusting
+    You with the harvest and sharing the love of
+    Jesus Christ with others. Amen.
+  </p>
+
+  <label class="note-label" for="personalPrayer">
+    My Personal Prayer
+  </label>
+
+  <textarea id="personalPrayer"
+    placeholder="Write your own prayer..."></textarea>
+
+</section>
+
+<!-- SAVE AND EXPORT -->
 
 <section>
-  <div class="point-label">Personal Reflection</div>
-  <h2>Living Out the Message</h2>
 
-  <p>Where have I experienced God's restoration?</p>
-  <p>What am I trusting God to restore?</p>
-  <p>What seeds of faith can I sow this week?</p>
+  <h2>MY SERMON NOTES</h2>
 
-  <label for="reflection">My Response</label>
-  <textarea id="reflection"
-    placeholder="My reflection, prayer or next step..."></textarea>
+  <button type="button" onclick="copyNotes()">
+    Copy My Sermon Notes
+  </button>
+
+  <button type="button" class="secondary"
+          onclick="downloadNotes()">
+    Save Notes as Text File
+  </button>
+
+  <button type="button" class="secondary"
+          onclick="emailNotes()">
+    Email My Sermon Notes
+  </button>
+
+  <button type="button" class="secondary"
+          onclick="clearNotes()">
+    Clear My Notes
+  </button>
+
+  <p id="status" class="status" aria-live="polite">
+    Your notes are automatically saved on this device.
+  </p>
+
 </section>
-
-<button onclick="copyNotes()">Copy My Sermon Notes</button>
-<button class="secondary" onclick="downloadNotes()">Save Notes as Text File</button>
-<button class="secondary" onclick="clearNotes()">Clear My Notes</button>
-
-<p id="status" class="status" aria-live="polite">
-  Your notes are saved on this device.
-</p>
 
 </main>
 
 <footer>
-  Versailles United Methodist Church<br>
-  Love Like Jesus
+  <strong>Versailles United Methodist Church</strong>
+  <p>Love Like Jesus</p>
 </footer>
 
 <script>
+
 const prefix = "vumc-2026-12-13-";
-const fields = ["point1", "point2", "reflection"];
+
+const fields = [
+  "introNotes",
+  "point1Notes",
+  "reflection1",
+  "point2Notes",
+  "reflection2",
+  "commitment",
+  "personalPrayer"
+];
+
+const checks = [
+  "challenge1",
+  "challenge2",
+  "challenge3",
+  "challenge4"
+];
 
 function status(message) {
   document.getElementById("status").textContent = message;
 }
 
-fields.forEach(id => {
-  const field = document.getElementById(id);
+function saveValue(id, value) {
   try {
-    field.value = localStorage.getItem(prefix + id) || "";
+    localStorage.setItem(prefix + id, value);
+    status("Your notes and progress have been saved.");
+  } catch {
+    status("Automatic saving unavailable. Please export your notes.");
+  }
+}
+
+function loadValue(id) {
+  try {
+    return localStorage.getItem(prefix + id);
   } catch {
     status("Automatic saving is unavailable on this device.");
+    return null;
   }
+}
+
+fields.forEach(id => {
+  const field = document.getElementById(id);
+
+  field.value = loadValue(id) || "";
 
   field.addEventListener("input", () => {
-    try {
-      localStorage.setItem(prefix + id, field.value);
-      status("Notes saved on this device.");
-    } catch {
-      status("Please copy or download your notes to save them.");
-    }
+    saveValue(id, field.value);
   });
 });
 
+checks.forEach(id => {
+  const field = document.getElementById(id);
+
+  field.checked = loadValue(id) === "true";
+
+  field.addEventListener("change", () => {
+    saveValue(id, String(field.checked));
+  });
+});
+
+function value(id) {
+  return document.getElementById(id).value;
+}
+
+function checked(id) {
+  return document.getElementById(id).checked
+    ? "[X]"
+    : "[ ]";
+}
+
 function collectNotes() {
+
   return [
-    "Restoration Song — When Joy Comes Again",
-    "December 13, 2026 | Psalm 126",
+
+    "RESTORATION SONG — WHEN JOY COMES AGAIN",
+    "December 13, 2026",
     "Third Sunday of Advent — Joy",
+    "Scripture: Psalm 126",
     "",
-    "POINT 1",
-    "Remember what God has done without forgetting what God can do.",
+
+    "INTRODUCTION",
+    document.querySelector("#introduction > p").textContent
+      .replace(/\s+/g, " ").trim(),
+    "",
+    "My Notes:",
+    value("introNotes"),
+    "",
+
+    "1. Remember what God has done without forgetting what God can do.",
     "Psalm 126:1–4",
-    document.getElementById("point1").value,
     "",
-    "POINT 2",
-    "Don't wait for joy to start sowing.",
+    "- Remember the ways God has restored you.",
+    "- Celebrate His goodness and faithfulness.",
+    "- Trust God for what He can still do.",
+    "",
+    "My Sermon Notes:",
+    value("point1Notes"),
+    "",
+    "REFLECTION",
+    "- Where have I experienced God's restoration in my life?",
+    "- What am I trusting God to restore today?",
+    "",
+    value("reflection1"),
+    "",
+
+    "2. Don't wait for joy to start sowing.",
     "Psalm 126:5–6",
-    document.getElementById("point2").value,
     "",
-    "PERSONAL REFLECTION",
-    document.getElementById("reflection").value
+    "- Remain faithful even in seasons of sorrow.",
+    "- Sow seeds of faith even when you cannot see the harvest.",
+    "- Trust God to bring joy in His timing.",
+    "",
+    "My Sermon Notes:",
+    value("point2Notes"),
+    "",
+    "REFLECTION",
+    "- What seeds of faith can I begin sowing today, even in difficult circumstances?",
+    "",
+    value("reflection2"),
+    "",
+
+    "THIS WEEK'S CHALLENGE",
+    checked("challenge1") + " Remember what God has done.",
+    checked("challenge2") + " Trust God for what He can do.",
+    checked("challenge3") + " Sow seeds of faith, hope, and love.",
+    checked("challenge4") + " Anticipate the joy of God's restoration.",
+    "",
+    "My Personal Commitment:",
+    value("commitment"),
+    "",
+
+    "CLOSING PRAYER",
+    document.querySelector(".prayer").textContent
+      .replace(/\s+/g, " ").trim(),
+    "",
+    "My Personal Prayer:",
+    value("personalPrayer"),
+    "",
+
+    "Versailles United Methodist Church",
+    "Love Like Jesus"
+
   ].join("\n");
 }
 
 async function copyNotes() {
   try {
     await navigator.clipboard.writeText(collectNotes());
-    status("Your sermon notes have been copied.");
+    status("Your complete sermon notes have been copied.");
   } catch {
-    status("Copy unavailable. Use Save Notes as Text File.");
+    status("Copy unavailable. Please save notes as a text file.");
   }
 }
 
 function downloadNotes() {
+
   const blob = new Blob([collectNotes()], {
     type: "text/plain;charset=utf-8"
   });
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+
   link.href = url;
-  link.download = "sermon-notes-2026-12-13.txt";
+  link.download = "Restoration-Song-2026-12-13.txt";
+
+  document.body.appendChild(link);
   link.click();
+  link.remove();
+
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  status("Your sermon notes have been prepared for saving.");
+}
+
+function emailNotes() {
+
+  const subject = encodeURIComponent(
+    "My Sermon Notes — Restoration Song — December 13, 2026"
+  );
+
+  const body = encodeURIComponent(collectNotes());
+
+  window.location.href =
+    "mailto:?subject=" + subject + "&body=" + body;
 }
 
 function clearNotes() {
-  if (!confirm("Clear all your notes for this sermon?")) return;
+
+  if (!confirm(
+    "Clear all personal notes and challenge progress for this sermon?"
+  )) return;
+
   fields.forEach(id => {
     document.getElementById(id).value = "";
+
     try {
       localStorage.removeItem(prefix + id);
     } catch {}
   });
-  status("Notes cleared.");
+
+  checks.forEach(id => {
+    document.getElementById(id).checked = false;
+
+    try {
+      localStorage.removeItem(prefix + id);
+    } catch {}
+  });
+
+  status("Your notes and challenge progress have been cleared.");
 }
+
 </script>
 
 </body>

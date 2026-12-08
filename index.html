@@ -4,677 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#392047">
-<title>Restoration Song: Speak Peace to the People | VUMC</title>
-
+<title>Restoration Song — When Joy Comes Again</title>
 <style>
 :root {
-    --purple: #392047;
-    --gold: #e8c675;
-    --light: #f7f4fa;
-    --text: #29232e;
+  color-scheme: light dark;
+  --purple: #633d80;
+  --pink: #d88ca8;
+  --background: #f8f5fa;
+  --card: #ffffff;
+  --text: #292331;
+  --border: #ded4e5;
 }
-
 * { box-sizing: border-box; }
-
 body {
-    margin: 0;
-    background: var(--light);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.7;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
-
 header {
-    background: linear-gradient(135deg, #21102e, #59366c);
-    color: white;
-    padding: 35px 20px;
-    text-align: center;
+  background: linear-gradient(135deg, #321747, #71418a);
+  color: white;
+  padding: 32px 20px;
+  text-align: center;
+  border-bottom: 5px solid var(--pink);
 }
-
-.church {
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+header h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 16px 0;
 }
-
+header p { margin: 6px 0; }
 .advent {
-    color: var(--gold);
-    font-size: 14px;
-    letter-spacing: 2px;
-    font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: .8rem;
+  color: #f4c5d7;
 }
-
-h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(30px, 6vw, 46px);
-    line-height: 1.2;
-    margin: 20px auto;
-    max-width: 750px;
-}
-
 .candles {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 16px;
-    margin: 30px auto 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 8px;
 }
-
 .candle {
-    position: relative;
-    width: 23px;
-    height: 52px;
-    background: #9463ba;
-    border-radius: 4px;
+  position: relative;
+  width: 17px;
+  height: 38px;
+  background: #9d70c5;
+  border-radius: 4px;
 }
-
-.candle.pink {
-    background: #e4a1bb;
+.candle.pink { background: #e9a0bb; }
+.candle.lit::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 4px;
+  width: 9px;
+  height: 14px;
+  background: #ffe6a1;
+  border-radius: 70% 70% 50% 50%;
+  box-shadow: 0 0 12px #ffc45e;
 }
-
-.candle::before {
-    content: "";
-    position: absolute;
-    width: 2px;
-    height: 7px;
-    background: #aaa;
-    top: -7px;
-    left: 11px;
-}
-
-.candle.lit::after {
-    content: "";
-    position: absolute;
-    width: 13px;
-    height: 24px;
-    top: -29px;
-    left: 5px;
-    background: linear-gradient(#fff, #ffdc72, #ff9b28);
-    border-radius: 65% 65% 50% 50%;
-    box-shadow: 0 0 22px #ffc65c;
-}
-
 main {
-    max-width: 800px;
-    margin: auto;
-    padding: 20px 15px 40px;
+  max-width: 760px;
+  margin: auto;
+  padding: 18px;
 }
-
 section {
-    background: white;
-    padding: 24px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-    border: 1px solid #e7dfed;
-    box-shadow: 0 3px 10px #39204709;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
 }
-
 h2 {
-    color: var(--purple);
-    font-size: 23px;
-    line-height: 1.4;
-    margin-top: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  margin: 8px 0 14px;
 }
-
-h3 {
-    color: var(--purple);
-    font-size: 18px;
-}
-
 .point-label {
-    color: #795398;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
+  color: var(--purple);
+  font-weight: bold;
+  font-size: .8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
-
-.scripture {
-    display: block;
-    color: var(--purple);
-    background: #f2edf7;
-    border-left: 4px solid #795398;
-    padding: 12px 15px;
-    border-radius: 4px;
-    margin: 15px 0;
-    font-weight: bold;
-    text-decoration: none;
-}
-
 details {
-    background: #f7f4fa;
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin: 15px 0;
+  border-left: 3px solid var(--pink);
+  padding: 10px 14px;
+  margin: 15px 0;
 }
-
 summary {
-    cursor: pointer;
-    color: var(--purple);
-    font-weight: bold;
+  cursor: pointer;
+  font-weight: 600;
 }
-
-.reflection {
-    border-left: 4px solid var(--gold);
-    background: #fffbef;
-    padding: 15px;
-    margin: 20px 0;
-    border-radius: 5px;
+a { color: var(--purple); }
+label {
+  display: block;
+  font-weight: 600;
+  margin: 18px 0 8px;
 }
-
 textarea {
-    display: block;
-    width: 100%;
-    min-height: 130px;
-    padding: 14px;
-    border: 1px solid #d5c9df;
-    border-radius: 8px;
-    background: #fcfbfd;
-    font-family: inherit;
-    font-size: 16px;
-    line-height: 1.6;
-    resize: vertical;
+  width: 100%;
+  min-height: 145px;
+  padding: 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
 }
-
-textarea:focus {
-    outline: 2px solid #9463ba;
-}
-
-.saved {
-    color: #637363;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.challenge {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eee;
-    cursor: pointer;
-}
-
-.challenge input {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    margin-top: 5px;
-    accent-color: var(--purple);
-}
-
 button {
-    background: var(--purple);
-    color: white;
-    border: none;
-    padding: 14px 20px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    width: 100%;
-    margin: 5px 0;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
 }
-
 button.secondary {
-    background: #eee7f3;
-    color: var(--purple);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
 }
-
-button:hover {
-    opacity: .9;
+.status {
+  font-size: .85rem;
+  text-align: center;
+  opacity: .75;
 }
-
 footer {
-    background: var(--purple);
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
-    font-size: 14px;
+  text-align: center;
+  padding: 20px;
+  font-size: .85rem;
 }
-
-footer a {
-    color: var(--gold);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #19151f;
+    --card: #25202c;
+    --text: #f5eff9;
+    --border: #493c55;
+    --purple: #b994d8;
+  }
+  button:not(.secondary) { color: #21152e; }
 }
-
-#status {
-    text-align: center;
-    font-size: 14px;
-    color: #416d41;
-}
-
 @media print {
-    button, .saved, #status {
-        display: none;
-    }
-
-    section {
-        box-shadow: none;
-        break-inside: avoid;
-    }
-
-    textarea {
-        border: 1px solid #ccc;
-    }
+  button, .status { display: none; }
+  section { break-inside: avoid; }
+  body { background: white; color: black; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="church">
-        Versailles United Methodist Church
-    </div>
-
-    <div class="candles" aria-label="Hope and Peace candles lit">
-        <div class="candle lit"></div>
-        <div class="candle lit"></div>
-        <div class="candle pink"></div>
-        <div class="candle"></div>
-    </div>
-
-    <div class="advent">
-        SECOND SUNDAY OF ADVENT — PEACE
-    </div>
-
-    <h1>Restoration Song:<br>
-        Speak Peace to the People</h1>
-
-    <div>Psalm 85:1–2, 8–13</div>
-    <div>December 6, 2026</div>
+  <div class="advent">Third Sunday of Advent</div>
+  <h1>Restoration Song<br>When Joy Comes Again</h1>
+  <p>Psalm 126</p>
+  <p>December 13, 2026</p>
+  <div class="candles" aria-label="Hope, Peace and Joy candles lit">
+    <span class="candle lit"></span>
+    <span class="candle lit"></span>
+    <span class="candle pink lit"></span>
+    <span class="candle"></span>
+  </div>
 </header>
 
 <main>
 
 <section>
-    <h2>Introduction</h2>
+  <div class="point-label">Today's Scripture</div>
+  <h2>Psalm 126</h2>
+  <a href="https://www.biblegateway.com/passage/?search=Psalm%20126&version=CEB"
+     target="_blank" rel="noopener noreferrer">
+    Read Psalm 126 — Common English Bible
+  </a>
+</section>
 
-    <p>
-        During Advent, we are reminded that true peace
-        comes from God. Psalm 85 invites us to remember
-        His faithfulness, listen to His promises, and live
-        as people who reflect His peace.
-    </p>
+<section>
+  <div class="point-label">Point 1</div>
+  <h2>Remember what God has done without forgetting what God can do.</h2>
 
-    <a class="scripture"
-       href="https://www.biblegateway.com/passage/?search=Psalm%2085%3A1-2%2C8-13&version=CEB"
-       target="_blank"
-       rel="noopener noreferrer">
-        Read Psalm 85:1–2, 8–13 (CEB) ↗
+  <details>
+    <summary>Psalm 126:1–4</summary>
+    <p>The psalmist remembers God's restoration and celebrates what the Lord has done, while continuing to pray for restoration.</p>
+    <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A1-4&version=CEB"
+       target="_blank" rel="noopener noreferrer">
+      Read Scripture
     </a>
+  </details>
+
+  <label for="point1">My Notes</label>
+  <textarea id="point1"
+    placeholder="What is God speaking to me through this point?"></textarea>
 </section>
 
 <section>
-    <div class="point-label">SERMON POINT 1</div>
+  <div class="point-label">Point 2</div>
+  <h2>Don't wait for joy to start sowing.</h2>
 
-    <h2>
-        Peace begins by remembering God's faithfulness.
-    </h2>
-
-    <a class="scripture"
-       href="https://www.biblegateway.com/passage/?search=Psalm%2085%3A1-2&version=CEB"
-       target="_blank"
-       rel="noopener noreferrer">
-        Psalm 85:1–2 ↗
+  <details>
+    <summary>Psalm 126:5–6</summary>
+    <p>The psalmist describes those who sow with tears returning with songs of joy, carrying the harvest.</p>
+    <a href="https://www.biblegateway.com/passage/?search=Psalm%20126%3A5-6&version=CEB"
+       target="_blank" rel="noopener noreferrer">
+      Read Scripture
     </a>
+  </details>
 
-    <details open>
-        <summary>Key Thoughts</summary>
-        <ul>
-            <li>Remember what God has done.</li>
-            <li>Recognize His mercy and forgiveness.</li>
-            <li>Trust His faithfulness in the present.</li>
-        </ul>
-    </details>
-
-    <div class="reflection">
-        <strong>Reflect</strong>
-        <p>
-            Where have I experienced God's faithfulness
-            in my life?
-        </p>
-    </div>
-
-    <h3>My Notes and Reflections</h3>
-
-    <textarea id="point1"
-        aria-label="Point one personal notes"
-        placeholder="Write your thoughts, reflections, or sermon notes here..."></textarea>
-
-    <div class="saved">
-        Notes automatically save on this device.
-    </div>
+  <label for="point2">My Notes</label>
+  <textarea id="point2"
+    placeholder="Where is God calling me to sow faithfully?"></textarea>
 </section>
 
 <section>
-    <div class="point-label">SERMON POINT 2</div>
+  <div class="point-label">Personal Reflection</div>
+  <h2>Living Out the Message</h2>
 
-    <h2>
-        The peace God speaks to us is the peace
-        we are called to live.
-    </h2>
+  <p>Where have I experienced God's restoration?</p>
+  <p>What am I trusting God to restore?</p>
+  <p>What seeds of faith can I sow this week?</p>
 
-    <a class="scripture"
-       href="https://www.biblegateway.com/passage/?search=Psalm%2085%3A8-13&version=CEB"
-       target="_blank"
-       rel="noopener noreferrer">
-        Psalm 85:8–13 ↗
-    </a>
-
-    <details open>
-        <summary>Key Thoughts</summary>
-        <ul>
-            <li>Listen for God's voice.</li>
-            <li>Allow His peace to shape our hearts.</li>
-            <li>
-                Reflect His love, righteousness, and
-                faithfulness in our relationships.
-            </li>
-        </ul>
-    </details>
-
-    <div class="reflection">
-        <strong>Reflect</strong>
-        <p>
-            How can I become an instrument of God's
-            peace this week?
-        </p>
-    </div>
-
-    <h3>My Notes and Reflections</h3>
-
-    <textarea id="point2"
-        aria-label="Point two personal notes"
-        placeholder="Write your thoughts, reflections, or sermon notes here..."></textarea>
-
-    <div class="saved">
-        Notes automatically save on this device.
-    </div>
+  <label for="reflection">My Response</label>
+  <textarea id="reflection"
+    placeholder="My reflection, prayer or next step..."></textarea>
 </section>
 
-<section>
-    <h2>This Week's Challenge</h2>
+<button onclick="copyNotes()">Copy My Sermon Notes</button>
+<button class="secondary" onclick="downloadNotes()">Save Notes as Text File</button>
+<button class="secondary" onclick="clearNotes()">Clear My Notes</button>
 
-    <p>
-        Take the message of Advent peace beyond
-        Sunday morning and into your daily life.
-    </p>
-
-    <label class="challenge">
-        <input type="checkbox" id="challenge1">
-        <span>Remember God's faithfulness.</span>
-    </label>
-
-    <label class="challenge">
-        <input type="checkbox" id="challenge2">
-        <span>Receive His peace.</span>
-    </label>
-
-    <label class="challenge">
-        <input type="checkbox" id="challenge3">
-        <span>
-            Intentionally share His peace with
-            someone this week.
-        </span>
-    </label>
-
-    <h3>My Personal Commitment</h3>
-
-    <textarea id="commitment"
-        aria-label="Personal commitment"
-        placeholder="How will I live out God's peace this week?"></textarea>
-</section>
-
-<section>
-    <h2>Closing Prayer</h2>
-
-    <p>
-        Lord, help us remember Your faithfulness,
-        listen to Your voice, and become instruments
-        of Your peace. May our words, actions, and
-        relationships reflect the love of Jesus Christ.
-        Amen.
-    </p>
-</section>
-
-<section>
-    <h2>Additional Sermon Notes</h2>
-
-    <textarea id="additional"
-        aria-label="Additional sermon notes"
-        placeholder="Additional thoughts, scriptures, prayer requests, or personal takeaways..."></textarea>
-</section>
-
-<section>
-    <h2>Keep Your Sermon Notes</h2>
-
-    <p>
-        Your notes are saved locally in this browser.
-        Copy or email them to keep a personal record.
-    </p>
-
-    <button onclick="copyNotes()">
-        Copy My Sermon Notes
-    </button>
-
-    <button onclick="emailNotes()">
-        Email My Sermon Notes
-    </button>
-
-    <button onclick="downloadNotes()" class="secondary">
-        Save Notes as Text File
-    </button>
-
-    <button onclick="window.print()" class="secondary">
-        Print Outline
-    </button>
-
-    <button onclick="clearNotes()" class="secondary">
-        Clear My Notes
-    </button>
-
-    <div id="status" role="status" aria-live="polite"></div>
-</section>
+<p id="status" class="status" aria-live="polite">
+  Your notes are saved on this device.
+</p>
 
 </main>
 
 <footer>
-    <strong>Versailles United Methodist Church</strong>
-    <p>Love Like Jesus</p>
-    <a href="https://versaillesumc.org">
-        versaillesumc.org
-    </a>
+  Versailles United Methodist Church<br>
+  Love Like Jesus
 </footer>
 
 <script>
-const prefix = "vumc-sermon-2026-12-06-";
+const prefix = "vumc-2026-12-13-";
+const fields = ["point1", "point2", "reflection"];
 
-const fields = [
-    "point1",
-    "point2",
-    "commitment",
-    "additional"
-];
-
-const checks = [
-    "challenge1",
-    "challenge2",
-    "challenge3"
-];
-
-function readSaved(key) {
-    try {
-        return localStorage.getItem(prefix + key);
-    } catch (error) {
-        return null;
-    }
-}
-
-function saveValue(key, value) {
-    try {
-        localStorage.setItem(prefix + key, value);
-    } catch (error) {
-        document.querySelectorAll(".saved").forEach(el => {
-            el.textContent =
-                "Automatic saving is unavailable in this browser.";
-        });
-    }
+function status(message) {
+  document.getElementById("status").textContent = message;
 }
 
 fields.forEach(id => {
-    const field = document.getElementById(id);
+  const field = document.getElementById(id);
+  try {
+    field.value = localStorage.getItem(prefix + id) || "";
+  } catch {
+    status("Automatic saving is unavailable on this device.");
+  }
 
-    field.value = readSaved(id) || "";
-
-    field.addEventListener("input", () => {
-        saveValue(id, field.value);
-    });
+  field.addEventListener("input", () => {
+    try {
+      localStorage.setItem(prefix + id, field.value);
+      status("Notes saved on this device.");
+    } catch {
+      status("Please copy or download your notes to save them.");
+    }
+  });
 });
 
-checks.forEach(id => {
-    const field = document.getElementById(id);
-
-    field.checked = readSaved(id) === "true";
-
-    field.addEventListener("change", () => {
-        saveValue(id, field.checked);
-    });
-});
-
-function getNotes() {
-    const value = id =>
-        document.getElementById(id).value || "(No notes)";
-
-    const check = id =>
-        document.getElementById(id).checked ? "[X]" : "[ ]";
-
-    return `VERSAILLES UNITED METHODIST CHURCH
-
-RESTORATION SONG: SPEAK PEACE TO THE PEOPLE
-December 6, 2026
-Second Sunday of Advent — Peace
-Psalm 85:1–2, 8–13
-
-POINT 1
-Peace begins by remembering God's faithfulness.
-
-Scripture: Psalm 85:1–2
-
-Key Thoughts:
-- Remember what God has done.
-- Recognize His mercy and forgiveness.
-- Trust His faithfulness in the present.
-
-Reflection:
-Where have I experienced God's faithfulness in my life?
-
-My Notes:
-${value("point1")}
-
-POINT 2
-The peace God speaks to us is the peace we are called to live.
-
-Scripture: Psalm 85:8–13
-
-Key Thoughts:
-- Listen for God's voice.
-- Allow His peace to shape our hearts.
-- Reflect His love, righteousness, and faithfulness in our relationships.
-
-Reflection:
-How can I become an instrument of God's peace this week?
-
-My Notes:
-${value("point2")}
-
-THIS WEEK'S CHALLENGE
-${check("challenge1")} Remember God's faithfulness.
-${check("challenge2")} Receive His peace.
-${check("challenge3")} Share His peace with someone.
-
-My Personal Commitment:
-${value("commitment")}
-
-ADDITIONAL SERMON NOTES
-${value("additional")}
-
-CLOSING PRAYER
-Lord, help us remember Your faithfulness, listen to Your voice, and become instruments of Your peace. May our words, actions, and relationships reflect the love of Jesus Christ. Amen.
-
-Love Like Jesus
-versaillesumc.org`;
-}
-
-function showStatus(message) {
-    document.getElementById("status").textContent = message;
+function collectNotes() {
+  return [
+    "Restoration Song — When Joy Comes Again",
+    "December 13, 2026 | Psalm 126",
+    "Third Sunday of Advent — Joy",
+    "",
+    "POINT 1",
+    "Remember what God has done without forgetting what God can do.",
+    "Psalm 126:1–4",
+    document.getElementById("point1").value,
+    "",
+    "POINT 2",
+    "Don't wait for joy to start sowing.",
+    "Psalm 126:5–6",
+    document.getElementById("point2").value,
+    "",
+    "PERSONAL REFLECTION",
+    document.getElementById("reflection").value
+  ].join("\n");
 }
 
 async function copyNotes() {
-    try {
-        await navigator.clipboard.writeText(getNotes());
-        showStatus("Your sermon notes have been copied.");
-    } catch (error) {
-        const temp = document.createElement("textarea");
-        temp.value = getNotes();
-        document.body.appendChild(temp);
-        temp.select();
-
-        const success = document.execCommand("copy");
-        temp.remove();
-
-        showStatus(success
-            ? "Your sermon notes have been copied."
-            : "Unable to copy. Please use Save Notes instead.");
-    }
-}
-
-function emailNotes() {
-    const subject = encodeURIComponent(
-        "My Sermon Notes — December 6, 2026"
-    );
-
-    const body = encodeURIComponent(getNotes());
-
-    window.location.href =
-        "mailto:?subject=" + subject + "&body=" + body;
+  try {
+    await navigator.clipboard.writeText(collectNotes());
+    status("Your sermon notes have been copied.");
+  } catch {
+    status("Copy unavailable. Use Save Notes as Text File.");
+  }
 }
 
 function downloadNotes() {
-    const blob = new Blob([getNotes()], {
-        type: "text/plain;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "VUMC-Sermon-Notes-2026-12-06.txt";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const blob = new Blob([collectNotes()], {
+    type: "text/plain;charset=utf-8"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "sermon-notes-2026-12-13.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function clearNotes() {
-    if (!confirm("Clear all your notes for this sermon?")) {
-        return;
-    }
-
-    fields.forEach(id => {
-        document.getElementById(id).value = "";
-        saveValue(id, "");
-    });
-
-    checks.forEach(id => {
-        document.getElementById(id).checked = false;
-        saveValue(id, false);
-    });
-
-    showStatus("Your notes have been cleared.");
+  if (!confirm("Clear all your notes for this sermon?")) return;
+  fields.forEach(id => {
+    document.getElementById(id).value = "";
+    try {
+      localStorage.removeItem(prefix + id);
+    } catch {}
+  });
+  status("Notes cleared.");
 }
 </script>
 
